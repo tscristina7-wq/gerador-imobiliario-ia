@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Anúncios Imobiliários</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🏡 Gerador de Anúncios Imobiliários</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<h3>Tipo</h3>
+<label><input type="radio" name="tipo" value="Aluguel" required> Aluguel</label>
+<label><input type="radio" name="tipo" value="Venda"> Venda</label>
+
+<h3>Quartos</h3>
+<label><input type="radio" name="quartos" value="1 quarto"> 1</label>
+<label><input type="radio" name="quartos" value="2 quartos"> 2</label>
+<label><input type="radio" name="quartos" value="3 quartos"> 3</label>
+
+<h3>Características</h3>
+<label><input type="checkbox" name="sacada"> Sacada</label>
+<label><input type="checkbox" name="suite"> Suíte</label>
+
+<h3>Informações adicionais</h3>
+<textarea name="info"></textarea>
+
+<h3>Link do Google Drive (opcional)</h3>
+<input type="url" name="drive">
+
+<h3>Fotos do imóvel</h3>
+<input type="file" name="fotos" multiple>
+
+<h3>Escolha o CTA</h3>
+
+{% for tipo, textos in ctas.items() %}
+<strong>{{ tipo.upper() }}</strong><br>
+{% for texto in textos %}
+<label>
+<input type="radio" name="cta_texto" value="{{ texto }}">
+{{ texto }}
+</label><br>
+{% endfor %}
+<br>
+{% endfor %}
+
+<button type="submit">Gerar anúncio</button>
+</form>
+
+{% if fotos %}
+<h3>Preview das fotos</h3>
+<div class="grid">
+{% for foto in fotos %}
+<img src="/static/uploads/{{ foto }}">
+{% endfor %}
+</div>
+{% endif %}
+
+{% if legenda %}
+<h3>Legenda final (editável)</h3>
+<textarea rows="12">{{ legenda }}</textarea>
+
+<div class="botoes">
+<button onclick="copiar()">📋 Copiar</button>
+<a href="https://wa.me/?text={{ legenda | urlencode }}" target="_blank">💬 WhatsApp</a>
+</div>
+{% endif %}
+
+<script>
+function copiar() {
+    const t = document.querySelector("textarea");
+    t.select();
+    document.execCommand("copy");
+    alert("Legenda copiada!");
+}
+</script>
+
+</body>
+</html>
